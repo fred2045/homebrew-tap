@@ -15,7 +15,7 @@ cask "qiexuxing" do
   # Ad-hoc signed, not notarized: Homebrew cannot clear quarantine for us,
   # so strip the flag after install or Gatekeeper will block first launch.
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/QieXuXing.app"]
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/QieXuXing.app"]
   end
 
   # LSUIElement app: no Dock icon appears after install.

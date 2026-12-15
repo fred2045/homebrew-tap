@@ -7,15 +7,15 @@ cask "qiexuxing" do
   desc "Offline macOS menu-bar app that reminds you to rest after continuous work"
   homepage "https://github.com/fred2045/qiexuxing"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
   depends_on arch: :arm64
 
   app "QieXuXing.app"
 
   # Ad-hoc signed, not notarized: Homebrew cannot clear quarantine for us,
   # so strip the flag after install or Gatekeeper will block first launch.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/QieXuXing.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/QieXuXing.app"]
   end
 
   # LSUIElement app: no Dock icon appears after install.

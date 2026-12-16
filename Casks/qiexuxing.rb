@@ -1,6 +1,6 @@
 cask "qiexuxing" do
-  version "0.1.0"
-  sha256 "fda977014c39c3db34acd1dca3574419a0aaa8f0ef712e872fc0753d756dac67"
+  version "0.2.0"
+  sha256 "7545ee43b4c429eb02054f8fec9091b8c8b4b51910242950f7d4f20bf175fff1"
 
   url "https://github.com/fred2045/qiexuxing/releases/download/v#{version}/QieXuXing-#{version}-arm64.zip"
   name "QieXuXing"
